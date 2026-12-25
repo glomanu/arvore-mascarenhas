@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<title>Árvore da Família Mascarenhas</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Newsreader:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--pn:#f7f8fa;--fg:#1b2430;--mut:#6b7380;--ln:#c9d0da;--bd:#dde1e7;--m:#1f5fd1;--f:#d62839;--u:#8a909b;--hl:#eaf1ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10141a;--pn:#171c24;--fg:#e8ecf2;--mut:#98a2b3;--ln:#3a4350;--bd:#2a323d;--m:#6ea2ff;--f:#ff6f7d;--u:#7d8693;--hl:#1b2a48}}
+:root[data-theme="dark"]{--bg:#10141a;--pn:#171c24;--fg:#e8ecf2;--mut:#98a2b3;--ln:#3a4350;--bd:#2a323d;--m:#6ea2ff;--f:#ff6f7d;--u:#7d8693;--hl:#1b2a48}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;background:var(--bg);color:var(--fg);font:14px/1.4 Figtree,system-ui,sans-serif}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.4rem;padding:.8rem 1.1rem;border-bottom:1px solid var(--bd)}
+h1{font:600 1.7rem/1.1 Newsreader,Georgia,serif;margin:0}
+.sub{color:var(--mut);margin:.15rem 0 0}
+.lg{display:flex;gap:.9rem;color:var(--mut);font-size:.82rem;margin-left:auto}
+.lg i{display:inline-block;width:.6rem;height:.6rem;border-radius:50%;margin-right:.3rem}
+.tb{display:flex;gap:.4rem}
+button,.btn{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:.45rem .8rem;cursor:pointer}
+button:hover,.btn:hover{border-color:var(--mut)}
+button:focus-visible,.btn:focus-within,input:focus-visible,textarea:focus-visible{outline:2px solid var(--m);outline-offset:2px}
+main{flex:1;min-height:0;display:flex}
+#stage{flex:1;min-width:0;overflow:auto}
+#svg{display:block}
+#panel{width:19rem;flex:none;border-left:1px solid var(--bd);padding:1rem;overflow:auto;background:var(--pn)}
+#hint,.tip{color:var(--mut);margin:0}
+.tip{margin-top:1rem;font-size:.82rem}
+label{display:block;margin:.8rem 0 .25rem;color:var(--mut);font-size:.82rem}
+input{width:100%;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:.5rem .6rem}
+.sx{display:flex;gap:.3rem;margin-top:.4rem}
+.sx button{flex:1;padding:.35rem .2rem}
+.sx button.on{color:#fff}
+.sx button.on[data-s=m]{background:var(--m);border-color:var(--m)}
+.sx button.on[data-s=f]{background:var(--f);border-color:var(--f)}
+.sx button.on[data-s=u]{background:var(--u);border-color:var(--u)}
+.act{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;margin-top:1.1rem}
+#del{grid-column:1/-1;color:var(--f)}
+.pr{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.3rem;margin:.4rem 0 .8rem;padding-bottom:.8rem;border-bottom:1px solid var(--bd)}
+.pr input{grid-column:1/-1}
+.pr select{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:.35rem}
+.pr button{padding:.35rem .2rem}
+.sx button.on:not([data-s]){background:var(--fg);border-color:var(--fg);color:var(--bg)}
+.un text{font-style:italic}
+svg text{font-size:13px;white-space:pre;user-select:none}
+.m{fill:var(--m)}.f{fill:var(--f)}.u{fill:var(--u);font-style:italic}.sep{fill:var(--mut)}
+.nk{font-style:italic;font-size:11.5px}.nt{fill:var(--mut);font-style:italic;font-size:10.5px}
+.lk{fill:none;stroke:var(--ln);stroke-width:1.1}
+.hit{fill:transparent;stroke:none}.nd{cursor:pointer;outline:none}
+.nd:hover .hit{fill:var(--hl)}
+.sel .hit,.nd:focus-visible .hit{fill:var(--hl);stroke:var(--m)}
+.root .hit{stroke:var(--m);stroke-width:1.3}
+.root text{font-size:17px;font-weight:600}
+.dot{stroke:none}.dot.m{fill:var(--m)}.dot.f{fill:var(--f)}.dot.u{fill:none;stroke:var(--u)}
+#io{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;padding:calc(1rem + env(safe-area-inset-top,0px)) 1rem calc(1rem + env(safe-area-inset-bottom,0px));z-index:5}
+#io .card{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:1.1rem;width:min(40rem,100%);max-height:100%;overflow:auto}
+#io h2{font:600 1.25rem Newsreader,Georgia,serif;margin:0 0 .4rem}
+#io p{margin:.3rem 0;color:var(--mut)}
+#ta{width:100%;height:30vh;font:12px/1.4 ui-monospace,Menlo,monospace;color:var(--fg);background:var(--pn);border:1px solid var(--bd);border-radius:8px;padding:.6rem}
+.row{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0}
+.warn{color:var(--f)}
+#vs{width:100%;font:inherit;padding:.4rem;color:var(--fg);background:var(--bg);border:1px solid var(--bd);border-radius:8px}
+[hidden]{display:none!important}
+@media (max-width:760px){main{flex-direction:column}#panel{width:auto;max-height:46%;border-left:0;border-top:1px solid var(--bd)}.lg{margin-left:0}}
+</style>
+</head>
+<body>
+<header>
+ <div><h1>Família Mascarenhas</h1><p class="sub">Descendentes de Nhu Cosmo</p></div>
+ <div class="lg"><span><i style="background:var(--m)"></i>Male</span><span><i style="background:var(--f)"></i>Female</span><span><i style="border:1.5px solid var(--u)"></i>To be filled in</span></div>
+ <div class="tb"><button id="zo" aria-label="Zoom out">−</button><button id="zi" aria-label="Zoom in">+</button><button id="bk">Save and versions</button><span id="st" class="sub" aria-live="polite"></span></div>
+</header>
+<main>
+ <div id="stage"><svg id="svg" role="group" aria-label="Family tree"></svg></div>
+ <aside id="panel">
+  <p id="hint">Tap a name to rename it, add relatives or remove it. Press Save and versions to publish your changes.</p>
+  <div id="ed" hidden>
+   <label for="nm">Name</label><input id="nm" autocomplete="off">
+   <div class="sx" id="sx"><button data-s="m">Male</button><button data-s="f">Female</button><button data-s="u">Unknown</button></div>
+   <div id="cof" hidden><label>Child of</label><div class="sx" id="cs"></div></div>
+   <label>Partners</label><div id="pl"></div><button id="addpt">Add partner</button>
+   
+   <label for="nt">Note</label><input id="nt" placeholder="Years, place, anything useful" autocomplete="off">
+   <div class="act"><button id="addc">Add child</button><button id="addp">Add parent</button><button id="del">Delete</button></div>
+   <p class="tip">Put a nickname in parentheses, like José (Zé).</p>
+  </div>
+ </aside>
+</main>
+<div id="io" hidden><div class="card">
+<h2>Save and versions</h2>
+<label for="rp">Repository (username/name)</label><input id="rp">
+<label for="tk">GitHub token (kept only in this browser)</label><input id="tk" type="password">
+<div class="row"><button id="sv">Save to GitHub</button></div>
+<label for="vs">Earlier versions (UTC time)</label><select id="vs"></select>
+<div class="row"><button id="op">Open this version</button><button id="dn">Download a copy</button><label class="btn">Open a file<input type="file" id="fi" accept=".json" hidden></label></div>
+<p id="msg" aria-live="polite"></p>
+<div class="row"><button id="rs" class="warn">Discard unsaved changes</button><button id="cl">Close</button></div>
+</div></div>
+<script>
+const KEY='mascarenhas-tree-v1',RH=26,GAP=46,PAD=30,FF='Figtree,system-ui,sans-serif';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const one=t=>{const i=t.lastIndexOf('/');return{n:t.slice(0,i).trim(),s:t.slice(i+1).trim()||'u'}};
+const mk=()=>({n:'?',s:'u',ps:[],t:'',k:[]});
+const norm=n=>{n.s=n.s||'u';n.ps=n.ps||(n.p?[n.p]:[]);delete n.p;n.t=n.t||'';n.k.forEach(norm);return n};
+const valid=n=>!!n&&typeof n.n==='string'&&Array.isArray(n.k)&&n.k.every(valid);
+const cnt=n=>1+n.k.reduce((a,k)=>a+cnt(k),0);
+let tree=mk(),sel=null,scale=1,nodes=[],armed=false,rsArmed=false;
+const strip=()=>JSON.stringify(tree,(k,v)=>['par','d','y','w','i','lc'].includes(k)?undefined:v);
+let dirty=false,base='';
+const save=()=>{dirty=true;store()};
+const cx=document.createElement('canvas').getContext('2d');
+const fnt=(c,d)=>c.includes('nk')?'italic 11.5px '+FF:c==='nt'?'italic 10.5px '+FF:d?'13px '+FF:'600 17px '+FF;
+const tw=(t,c,d)=>{cx.font=fnt(c,d);return cx.measureText(t).width};
+function parts(n){const o=[],add=p=>{if(!p.n||p.n==='?'){o.push(['?','u']);return}const m=/^(.*?)\s*(\(.*\))?$/.exec(p.n);o.push([m[1],p.s]);if(m[2])o.push([' '+m[2],p.s+' nk'])};if(n.u){o.push(['& ','sep']);add(n);return o}add(n);if(n.ps.length===1){o.push(['  &  ','sep']);add(n.ps[0])}if(n.t)o.push(['   '+n.t,'nt']);return o}
+const kidsOf=n=>{if(n.u||n.ps.length<2)return n.k;const g=n.ps.map((p,i)=>({u:1,n:p.n,s:p.s,own:n,i,k:n.k.filter(c=>c.pi===i),ps:[]}));return[...g,...n.k.filter(c=>!(c.pi>=0&&c.pi<n.ps.length))]};
+function render(){
+ nodes=[];let y=0;
+ (function go(n,d,rp){n.d=d;if(!n.u)n.par=rp;n.i=nodes.length;nodes.push(n);const lc=n.lc=kidsOf(n);
+  if(!lc.length){n.y=y;y+=RH}else{lc.forEach(k=>go(k,d+1,n.u?n.own:n));n.y=(lc[0].y+lc[lc.length-1].y)/2;if(d<3)y+=[16,10,6][d]}})(tree,0,null);
+ const D=Math.max(...nodes.map(n=>n.d)),wm=Array(D+1).fill(0);
+ nodes.forEach(n=>{n.w=parts(n).reduce((a,[t,c])=>a+tw(t,c,n.d),0);wm[n.d]=Math.max(wm[n.d],n.w)});
+ const X=[];let x=30;for(let d=0;d<=D;d++){X[d]=x;x+=wm[d]+GAP+(d?0:14)}
+ const W=x-GAP+30,H=y+2*PAD;let s='';
+ nodes.forEach(n=>n.lc.forEach(k=>{const x1=X[n.d]+n.w+6+(n.d?0:8),y1=n.y+PAD,x2=X[k.d]-9,y2=k.y+PAD,xm=(x1+x2)/2;s+=`<path class="lk" d="M${x1} ${y1}C${xm} ${y1} ${xm} ${y2} ${x2} ${y2}"/>`}));
+ nodes.forEach(n=>{const x=X[n.d],y=n.y+PAD,h=n.d?RH-4:30;
+  s+=`<g class="nd${n.d?'':' root'}${n.u?' un':''}${n===sel?' sel':''}" data-i="${n.i}" tabindex="0" role="button"><rect class="hit" x="${x-12}" y="${y-h/2}" width="${n.w+24}" height="${h}" rx="7"/>${n.d&&!n.u?`<circle class="dot ${esc(n.s)}" cx="${x-5}" cy="${y}" r="3.2"/>`:''}<text x="${x}" y="${y+(n.d?4.5:6)}">${parts(n).map(([t,c])=>`<tspan class="${esc(c)}">${esc(t)}</tspan>`).join('')}</text></g>`});
+ const v=$('#svg');v.setAttribute('viewBox',`0 0 ${W} ${H}`);v.setAttribute('width',W*scale);v.setAttribute('height',H*scale);v.innerHTML=s;
+}
+const setSx=(id,v)=>$(id).querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.s===v));
+function panel(){armed=false;const e=sel;$('#hint').hidden=!!e;$('#ed').hidden=!e;if(!e)return;
+ $('#nm').value=e.n;$('#nt').value=e.t;setSx('#sx',e.s);$('#del').hidden=!e.par;$('#del').textContent='Delete';partners()}
+const SX=[['m','Male'],['f','Female'],['u','Unknown']];
+function partners(){const e=sel;
+ $('#pl').innerHTML=e.ps.map((p,i)=>`<div class="pr"><input data-i="${i}" value="${esc(p.n)}" aria-label="Partner name"><select data-i="${i}" aria-label="Partner sex">${SX.map(([v,l])=>`<option value="${v}"${p.s===v?' selected':''}>${l}</option>`).join('')}</select><button data-c="${i}">Add child</button><button data-x="${i}">Remove</button></div>`).join('');
+ const par=e.par,c=!!par&&par.ps.length>1;$('#cof').hidden=!c;
+ if(c)$('#cs').innerHTML=par.ps.map((p,i)=>`<button data-i="${i}"${e.pi===i?' class="on"':''}>${esc(p.n)}</button>`).join('')+`<button data-i="-1"${e.pi>=0&&e.pi<par.ps.length?'':' class="on"'}>Not set</button>`}
+function commit(){save();render()}
+function pick(n,focus){if(!canEdit)return;sel=n.u?n.own:n;render();panel();const g=document.querySelector('.nd.sel');if(g&&g.scrollIntoView)g.scrollIntoView({block:'nearest',inline:'nearest'});if(focus){$('#nm').focus();$('#nm').select()}}
+$('#svg').onclick=e=>{const g=e.target.closest('.nd');if(g)pick(nodes[+g.dataset.i]);else if(sel){sel=null;render();panel()}};
+$('#svg').onkeydown=e=>{const g=e.target.closest('.nd');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(nodes[+g.dataset.i],true)}};
+$('#nm').oninput=e=>{sel.n=e.target.value;commit()};
+$('#nt').oninput=e=>{sel.t=e.target.value;commit()};
+$('#pl').oninput=e=>{if(e.target.tagName==='INPUT'){sel.ps[+e.target.dataset.i].n=e.target.value;commit()}};
+$('#pl').onchange=e=>{if(e.target.tagName==='SELECT'){sel.ps[+e.target.dataset.i].s=e.target.value;commit()}};
+$('#pl').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.c){const c=mk();c.pi=+b.dataset.c;sel.k.push(c);save();pick(c,true)}else{const i=+b.dataset.x;sel.ps.splice(i,1);sel.k.forEach(c=>{if(c.pi===i)delete c.pi;else if(c.pi>i)c.pi--});commit();partners()}};
+$('#cs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;if(i<0)delete sel.pi;else sel.pi=i;commit();partners()};
+$('#addpt').onclick=()=>{sel.ps.push({n:'?',s:{m:'f',f:'m'}[sel.s]||'u'});commit();partners();const a=$('#pl').querySelectorAll('input');a[a.length-1].focus();a[a.length-1].select()};
+$('#sx').onclick=e=>{const b=e.target.closest('button');if(b){sel.s=b.dataset.s;setSx('#sx',sel.s);commit()}};
+
+$('#addc').onclick=()=>{const c=mk();sel.k.push(c);save();pick(c,true)};
+$('#addp').onclick=()=>{const p=mk();p.k=[sel];const g=sel.par;if(g){g.k[g.k.indexOf(sel)]=p;p.pi=sel.pi}else tree=p;delete sel.pi;save();pick(p,true)};
+$('#del').onclick=()=>{if(!armed){armed=true;const c=cnt(sel)-1;$('#del').textContent=c?'Delete with '+c+' descendant'+(c>1?'s':'')+'?':'Tap again to delete';return}const g=sel.par;g.k.splice(g.k.indexOf(sel),1);save();pick(g)};
+$('#zi').onclick=()=>{scale=Math.min(2,scale*1.2);render()};
+$('#zo').onclick=()=>{scale=Math.max(.35,scale/1.2);render()};
+const io=$('#io'),msg=t=>{$('#msg').textContent=t};
+const LS='mascarenhas-gh',TK='mascarenhas-token',RP='mascarenhas-repo';
+const get=k=>{try{return localStorage.getItem(k)||''}catch(e){return''}};
+const set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const canEdit=location.hash==='#edit'||!!get(TK);
+const text=()=>JSON.stringify(JSON.parse(strip()),null,1);
+const canon=s=>JSON.stringify(norm(JSON.parse(s)));
+function store(){set(LS,JSON.stringify({dirty,base,tree:JSON.parse(strip())}));$('#st').textContent=dirty?'Unsaved changes':''}
+function repo(){const u=location.hostname.split('.')[0],p=location.pathname.split('/')[1];return get(RP)||(location.hostname.endsWith('github.io')?u+'/'+(p&&!p.includes('.')?p:u+'.github.io'):'')}
+async function api(path,opt={}){const headers={Accept:'application/vnd.github+json'};if(get(TK))headers.Authorization='Bearer '+get(TK);const r=await fetch(`https://api.github.com/repos/${repo()}/contents/${path}`,{...opt,headers,cache:'no-store'});if(!r.ok){const e=new Error(r.status);e.status=r.status;throw e}return r.json()}
+const dec=c=>new TextDecoder().decode(Uint8Array.from(atob(c.replace(/\s/g,'')),x=>x.charCodeAt(0)));
+const enc=s=>btoa(String.fromCharCode(...new TextEncoder().encode(s)));
+function use(s){const t=JSON.parse(s);if(!valid(t))throw 0;tree=norm(t);sel=null;render();panel()}
+async function latest(){if(get(TK)){try{return dec((await api('data/tree.json')).content)}catch(e){}}const r=await fetch('data/tree.json?'+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;return r.text()}
+async function boot(){
+ if(!canEdit){$('#panel').hidden=true;$('#bk').hidden=true}
+ try{let d=null;try{d=JSON.parse(get(LS))}catch(e){}
+  if(canEdit&&d&&d.dirty&&valid(d.tree)){dirty=true;base=d.base;use(JSON.stringify(d.tree));$('#st').textContent='Unsaved changes'}
+  else{const s=await latest();base=canon(s);use(s)}}catch(e){$('#st').textContent='Could not load data/tree.json'}
+ const st=$('#stage');st.scrollTop=Math.max(0,(tree.y+PAD)*scale-st.clientHeight/2)}
+async function list(){try{const f=await api('data/backups');$('#vs').innerHTML=f.map(x=>x.name).sort().reverse().map(n=>`<option>${esc(n)}</option>`).join('')}catch(e){$('#vs').innerHTML=''}}
+let force=false;
+$('#bk').onclick=()=>{$('#rp').value=repo();$('#tk').value=get(TK);msg('');rsArmed=false;$('#rs').textContent='Discard unsaved changes';io.hidden=false;list()};
+$('#cl').onclick=()=>{io.hidden=true};
+$('#sv').onclick=async()=>{set(RP,$('#rp').value.trim());set(TK,$('#tk').value.trim());
+ if(!get(TK))return msg('Paste your GitHub token first.');
+ msg('Saving…');$('#sv').disabled=true;
+ try{let cur=null;try{cur=await api('data/tree.json')}catch(e){if(e.status!==404)throw e}
+  if(cur&&base&&canon(dec(cur.content))!==base&&!force){force=true;msg('A newer version was saved from somewhere else. Press Save again to replace it (it stays in the backups).')}
+  else{const s=text(),stamp=new Date().toISOString().slice(0,19).replace(/:/g,'-');
+   const put=(p,extra)=>api(p,{method:'PUT',body:JSON.stringify({message:'Family tree '+stamp,content:enc(s),...extra})});
+   await put(`data/backups/tree-${stamp}.json`);await put('data/tree.json',cur?{sha:cur.sha}:{});
+   dirty=false;base=canon(s);force=false;store();msg('Saved. The family will see it in a minute or two.');list()}
+ }catch(e){msg(e.status===401?'GitHub refused the token. It may be wrong or expired.':'Could not save. Check the repository name and that the token has Contents: Read and write.')}
+ $('#sv').disabled=false};
+$('#op').onclick=async()=>{const n=$('#vs').value;if(!n)return;try{use(dec((await api('data/backups/'+n)).content));save();io.hidden=true}catch(e){msg('Could not open that version.')}};
+$('#dn').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text()],{type:'application/json'}));a.download='tree.json';a.click()};
+$('#fi').onchange=e=>{const f=e.target.files[0];if(f)f.text().then(s=>{use(s);save();io.hidden=true}).catch(()=>msg('That file is not a saved tree.'))};
+$('#rs').onclick=()=>{if(!rsArmed){rsArmed=true;$('#rs').textContent='Tap again to discard';return}dirty=false;store();location.reload()};
+boot();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(render);
+</script>
+</body>
+</html>
